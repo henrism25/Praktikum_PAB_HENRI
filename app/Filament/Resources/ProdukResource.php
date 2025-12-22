@@ -45,6 +45,9 @@ class ProdukResource extends Resource
                     ->relationship('kategoris', 'nama_kategori')
                     ->multiple()
                     ->preload(),
+                Forms\Components\Select::make('tags')
+                    ->relationship('tags', 'nama_tags')
+                    ->preload(),
                 Forms\Components\Textarea::make('product_description_short')
                     ->label('Short Description')
                     ->ColumnSpanFull(255)
@@ -72,7 +75,7 @@ class ProdukResource extends Resource
                 Tables\Columns\TextColumn::make('kode_barang')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('price')
-                    ->money()
+                   ->prefix('Rp. ')
                     ->sortable(),
                 Tables\Columns\TextColumn::make('tgl_masuk')
                     ->date()
@@ -81,6 +84,9 @@ class ProdukResource extends Resource
                     ->numeric()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('kategoris.nama_kategori')
+                    ->badge()
+                    ->color('success'),
+                Tables\Columns\TextColumn::make('tags.nama_tags')
                     ->badge()
                     ->color('success'),
                 Tables\Columns\TextColumn::make('created_at')

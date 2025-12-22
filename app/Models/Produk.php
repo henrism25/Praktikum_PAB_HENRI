@@ -27,5 +27,8 @@ class Produk extends Model implements HasMedia
     {
         return $this->belongsToMany(Kategori::class, 'produk_kategoris');
     }   
-    
+    public function tags()
+    {
+        return $this->belongsToMany(Tags::class, 'product_tags','produk_id','tags_id');
+    } 
 }

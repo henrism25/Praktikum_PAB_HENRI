@@ -70,7 +70,7 @@
           </div>
         </div>
         <div class="flex">
-          <span class="title-font font-medium text-2xl text-gray-900">$58.00</span>
+          <span class="title-font font-medium text-2xl text-gray-900">Rp. {{ number_format($produk->price, 0, ',', '.') }}</span>
         <form action="{{ route('cart.add') }}" method="POST" class="flex ml-auto items-center gap-3">
           @csrf
           <input type="hidden" name="produk_id" value="{{ $produk->id }}">
