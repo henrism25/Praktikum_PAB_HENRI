@@ -18,6 +18,14 @@ class Produk extends Model implements HasMedia
         'kode_barang',
         'price',
         'tgl_masuk',
-        'quantity'
+        'quantity',
+        'product_description_short',
+        'product_description_long'
     ];
+
+    public function kategoris()
+    {
+        return $this->belongsToMany(Kategori::class, 'produk_kategoris');
+    }   
+    
 }

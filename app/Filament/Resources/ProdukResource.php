@@ -41,6 +41,19 @@ class ProdukResource extends Resource
                 Forms\Components\TextInput::make('quantity')
                     ->required()
                     ->numeric(),
+                Forms\Components\Select::make('kategori_id')
+                    ->relationship('kategoris', 'nama_kategori')
+                    ->multiple()
+                    ->preload(),
+                Forms\Components\Textarea::make('product_description_short')
+                    ->label('Short Description')
+                    ->ColumnSpanFull(255)
+                    ->required(),
+                Forms\Components\RichEditor::make('product_description_long')
+                    ->label('Long Description')
+                    ->required()
+                    ->nullable()
+                    ->maxLength(50000),
                 SpatieMediaLibraryFileUpload::make('product_image')
                     ->collection('product_images')
                     ->image()
@@ -67,6 +80,9 @@ class ProdukResource extends Resource
                 Tables\Columns\TextColumn::make('quantity')
                     ->numeric()
                     ->sortable(),
+                Tables\Columns\TextColumn::make('kategoris.nama_kategori')
+                    ->badge()
+                    ->color('success'),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
